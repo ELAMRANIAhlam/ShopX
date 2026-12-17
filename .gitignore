@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+coverage/
+# Java/Maven
+ecommerce-backend/target/
+ecommerce-backend/.maven-home/
