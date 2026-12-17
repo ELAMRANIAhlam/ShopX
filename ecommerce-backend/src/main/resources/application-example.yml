@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shopx
+    username: shopx
+    password: shopx
+app:
+  jwt:
+    secret: replace-with-a-32-byte-secret
+    expiration: 900000
+    refresh-expiration: 2592000000
+  cors-origins: http://localhost:3000

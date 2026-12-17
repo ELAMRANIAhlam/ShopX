@@ -1,0 +1,1 @@
+package com.shopx.repository; import com.shopx.entity.*; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface RefreshTokenRepository extends JpaRepository<RefreshToken,Long>{Optional<RefreshToken> findByTokenHash(String hash); void deleteByUserId(Long id);}

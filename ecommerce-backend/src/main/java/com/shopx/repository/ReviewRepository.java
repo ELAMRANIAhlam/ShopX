@@ -1,0 +1,1 @@
+package com.shopx.repository; import com.shopx.entity.*; import org.springframework.data.domain.*; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface ReviewRepository extends JpaRepository<Review,Long>{Page<Review> findByProductId(Long id,Pageable p); Optional<Review> findByUserIdAndProductId(Long u,Long p);}

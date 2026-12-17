@@ -1,0 +1,1 @@
+package com.shopx.repository; import com.shopx.entity.*; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface UserRepository extends JpaRepository<User,Long>{Optional<User> findByEmailIgnoreCase(String email); long countByRole(Role role);}
