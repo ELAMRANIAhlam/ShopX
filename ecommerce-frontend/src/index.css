@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { @apply bg-[#080d18] text-slate-100 font-sans antialiased; min-height: 100vh; background-image: radial-gradient(circle at 15% -10%, rgba(37,99,235,.18), transparent 36%), radial-gradient(circle at 90% 0%, rgba(14,165,233,.08), transparent 32%); }
+  h1,h2,h3,h4,h5,h6 { @apply font-semibold tracking-tight; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-blue-600 text-white shadow-sm hover:bg-blue-500 hover:shadow-md focus:ring-blue-500; }
+  .btn-secondary { @apply btn border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 focus:ring-slate-500; }
+  .btn-sm { @apply rounded-lg px-3 py-1.5 text-xs; }
+  .input { @apply w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30; }
+  .card { @apply rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-sm; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .table-wrapper { @apply w-full overflow-x-auto rounded-2xl border border-slate-700 shadow-sm; }
+  .table { @apply w-full text-left text-sm; }
+  .table thead { @apply bg-slate-800 text-xs uppercase tracking-wider text-slate-400; }
+  .table th { @apply px-6 py-3.5 font-medium; }
+  .table td { @apply border-t border-slate-800 px-6 py-4; }
+  .page-title { @apply text-2xl font-bold text-white; }
+}
+.display-font { font-family: 'Space Grotesk', sans-serif; }
+.glass-panel { @apply border border-slate-700/60 bg-slate-900/70 backdrop-blur-xl; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in { animation: fadeIn .3s ease forwards; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }

@@ -1,0 +1,14 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ShoppingCart, Star } from 'lucide-react'
+import { useCart } from '../context/CartContext'
+import { formatPrice } from './UI'
+
+export default function ProductCard({ product }) {
+  const { addToCart } = useCart(); const [added, setAdded] = useState(false); const [loading, setLoading] = useState(false)
+  const image = product.images?.[0] || product.imageUrl || `https://placehold.co/500x500/172235/e2e8f0?text=${encodeURIComponent(product.name || 'Product')}`
+  const original = product.originalPrice || product.comparePrice
+  const discount = original ? Math.round((1 - Number(product.price) / Number(original)) * 100) : null
+  const handleAdd = async (e) => { e.preventDefault(); e.stopPropagation(); setLoading(true); try { await addToCart(product, 1); setAdded(true); setTimeout(() => setAdded(false), 1800) } finally { setLoading(false) } }
+  return <Link to={`/products/${product.id}`} className="group block"><article className="overflow-hidden rounded-lg border border-slate-700/80 bg-[#172235] transition duration-300 hover:-translate-y-1 hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-950/40"><div className="relative aspect-square overflow-hidden bg-slate-800"><img src={image} alt={product.name} className="h-full w-full object-contain p-5 transition duration-500 group-hover:scale-110" onError={(e) => { e.currentTarget.src = 'https://placehold.co/500x500/172235/e2e8f0?text=ShopX' }}/>{(discount || product.stock === 0) && <span className={`absolute left-2 top-2 rounded-md px-2 py-1 text-[10px] font-semibold ${product.stock === 0 ? 'bg-slate-700 text-slate-300' : 'bg-blue-600 text-white'}`}>{product.stock === 0 ? 'Out of stock' : `-${discount}%`}</span>}</div><div className="p-3"><p className="mb-1 text-xs text-slate-400">{product.category?.name || product.brand || 'Featured'}</p><h3 className="line-clamp-1 text-sm font-medium text-white">{product.name}</h3><div className="mt-2 flex items-center justify-between"><div><span className="text-sm font-bold text-white">{formatPrice(product.price)}</span>{original && <span className="ml-2 text-xs text-slate-500 line-through">{formatPrice(original)}</span>}</div><span className="flex items-center gap-1 text-xs text-slate-400"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400"/>{product.averageRating || '4.8'}</span></div><button onClick={handleAdd} disabled={loading || product.stock === 0} className={`mt-3 flex w-full items-center justify-center gap-2 rounded-md py-2 text-xs font-semibold transition ${added ? 'bg-emerald-500 text-white' : 'bg-blue-600 text-white hover:bg-blue-500 disabled:bg-slate-700 disabled:text-slate-500'}`}><ShoppingCart className="h-3.5 w-3.5"/>{loading ? 'Adding...' : added ? 'Added to cart' : 'Add to Cart'}</button></div></article></Link>
+}
