@@ -7,3 +7,5 @@ coverage/
 # Java/Maven
 ecommerce-backend/target/
 ecommerce-backend/.maven-home/
+
+.vscode/
